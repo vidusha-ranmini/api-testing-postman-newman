@@ -1,0 +1,13 @@
+{
+  "name": "api-testing-postman-newman",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test:api": "newman run collections/API testing.postman_collection.json -e environments/API testing.postman_environment.json -r cli",
+    "test:report": "newman run collections/API testing.postman_collection.json -e environments/API testing.postman_environment.json -r cli,htmlextra --reporter-htmlextra-export reports/newman/report.html"
+  },
+  "devDependencies": {
+    "newman": "^6.2.1",
+    "newman-reporter-htmlextra": "^1.23.1"
+  }
+}
