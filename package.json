@@ -1,13 +1,31 @@
 {
   "name": "api-testing-postman-newman",
   "version": "1.0.0",
-  "private": true,
+  "description": "API testing with Postman and Newman for automated test reporting",
+  "main": "generate-report.js",
   "scripts": {
-    "test:api": "newman run collections/API testing.postman_collection.json -e environments/API testing.postman_environment.json -r cli",
-    "test:report": "newman run collections/API testing.postman_collection.json -e environments/API testing.postman_environment.json -r cli,htmlextra --reporter-htmlextra-export reports/newman/report.html"
+    "test": "node generate-report.js",
+    "test:collection": "newman run collections/API\\ testing.postman_collection.json --reporters cli,htmlextra --reporter-htmlextra-export reports/test-report.html",
+    "test:with-env": "newman run collections/API\\ testing.postman_collection.json --environment environments/test-environment.json --reporters cli,htmlextra --reporter-htmlextra-export reports/test-report.html",
+    "report": "node generate-report.js",
+    "validate": "node validate-collection.js",
+    "validate:fix": "node validate-collection.js --fix",
+    "quick-fix": "node quick-fix.js",
+    "install-deps": "npm install newman newman-reporter-htmlextra"
   },
-  "devDependencies": {
-    "newman": "^6.2.1",
-    "newman-reporter-htmlextra": "^1.23.1"
-  }
+  "dependencies": {
+    "newman": "^6.0.0",
+    "newman-reporter-htmlextra": "^1.22.11"
+  },
+  "devDependencies": {},
+  "keywords": [
+    "api",
+    "testing",
+    "postman",
+    "newman",
+    "automation",
+    "reporting"
+  ],
+  "author": "",
+  "license": "MIT"
 }

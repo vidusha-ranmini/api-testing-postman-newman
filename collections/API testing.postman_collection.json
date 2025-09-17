@@ -204,6 +204,7 @@
 							"    pm.expect(json).to.have.property(\"name\");\r",
 							"    pm.expect(json).to.have.property(\"job\");\r",
 							"    pm.expect(json).to.have.property(\"id\");\r",
+							"    pm.expect(json).to.have.property(\"createdAt\");\r",
 							"});\r",
 							""
 						],
@@ -219,8 +220,22 @@
 						"key": "x-api-key",
 						"value": "reqres-free-v1",
 						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
 					}
 				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"name\": \"morpheus\",\r\n    \"job\": \"leader\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
 				"url": {
 					"raw": "{{baseUrl}}/api/users",
 					"host": [
